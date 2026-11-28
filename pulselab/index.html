@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulseLab — Gestor de Tareas y Tablero de Pruebas</title>
+  <meta name="description" content="Tablero de tareas con filtros, búsqueda, carga desde API y guardado automático.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <h1>PulseLab</h1>
+      <p class="subtitulo">Gestor de Tareas y Tablero de Pruebas</p>
+    </div>
+    <div class="contadores" aria-live="polite">
+      <span class="contador"><strong id="cuentaPendientes">0</strong> pendientes</span>
+      <span class="contador"><strong id="cuentaCompletadas">0</strong> completadas</span>
+    </div>
+    <div class="acciones-cabecera">
+      <button type="button" id="btnApi" class="btn btn-primario">Cargar datos de ejemplo (API)</button>
+      <button type="button" id="btnReset" class="btn">Restablecer demo</button>
+    </div>
+  </header>
+
+  <p id="aviso" class="aviso" role="status" hidden></p>
+
+  <div class="layout">
+    <aside class="panel-izq">
+      <section class="panel">
+        <h2>Nueva tarea</h2>
+        <form id="formTarea" novalidate>
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text" maxlength="80" placeholder="Ej: Diseñar la portada" autocomplete="off">
+          <p id="errorTitulo" class="error" hidden>Escribí un título para la tarea.</p>
+
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria">
+            <option>Diseño</option>
+            <option>Código</option>
+            <option>Contenido</option>
+            <option>Pruebas</option>
+          </select>
+
+          <label for="prioridad">Prioridad</label>
+          <select id="prioridad" name="prioridad">
+            <option>Baja</option>
+            <option selected>Media</option>
+            <option>Alta</option>
+          </select>
+
+          <button type="submit" class="btn btn-primario btn-ancho">Agregar tarea</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Estadísticas</h2>
+        <div class="barra" aria-hidden="true"><div id="barraProgreso" class="barra-relleno"></div></div>
+        <p class="texto-sec"><span id="porcentaje">0</span>% completado</p>
+        <ul class="lista-stats" id="statsCategorias"></ul>
+      </section>
+    </aside>
+
+    <main class="principal">
+      <section class="panel controles" aria-label="Filtros">
+        <div class="grupo" role="group" aria-label="Filtrar por estado">
+          <button type="button" class="chip activo" data-estado="todas">Todas</button>
+          <button type="button" class="chip" data-estado="pendientes">Pendientes</button>
+          <button type="button" class="chip" data-estado="completadas">Completadas</button>
+        </div>
+        <div class="fila-filtros">
+          <label class="sr-only" for="filtroCategoria">Categoría</label>
+          <select id="filtroCategoria">
+            <option value="todas">Todas las categorías</option>
+            <option>Diseño</option>
+            <option>Código</option>
+            <option>Contenido</option>
+            <option>Pruebas</option>
+          </select>
+          <label class="sr-only" for="buscador">Buscar</label>
+          <input id="buscador" type="search" placeholder="Buscar tareas..." autocomplete="off">
+          <button type="button" id="btnLimpiar" class="btn btn-peligro">Limpiar completadas</button>
+        </div>
+      </section>
+
+      <section id="lista" class="cuadricula" aria-label="Lista de tareas"></section>
+      <p id="vacio" class="vacio" hidden></p>
+    </main>
+  </div>
+
+  <footer class="pie">PulseLab · demo hecha con HTML, CSS y JavaScript</footer>
+  <script src="app.js"></script>
+</body>
+</html>
